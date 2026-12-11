@@ -1,0 +1,341 @@
+
+#include <cublas_v2.h>
+#include <random>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+
+#define CHECK_CUDA(x) do {                         \
+    cudaError_t e = (x);                            \
+    if (e != cudaSuccess) {                        \
+        fprintf(stderr, "%s\n",                   \
+                cudaGetErrorString(e));           \
+        std::exit(1);                             \
+    }                                             \
+} while (0)
+
+#define CHECK_BLAS(x) do {                         \
+    cublasStatus_t e = (x);                        \
+    if (e != CUBLAS_STATUS_SUCCESS) {             \
+        fprintf(stderr, "cuBLAS error: %d\n", e);  \
+        std::exit(1);                             \
+    }                                             \
+} while (0)
+
+template<class T>
+T* upload_compare(const std::vector<T>& v) {
+    T* d = nullptr;
+    CHECK_CUDA(cudaMalloc(&d, v.size()*sizeof(T)));
+    CHECK_CUDA(cudaMemcpy(
+        d, v.data(), v.size()*sizeof(T),
+        cudaMemcpyHostToDevice
+    ));
+    return d;
+}
+
+struct CompareMatrix {
+    uint32_t* packed;
+    uint8_t* scales;
+    __half* fp16;
+};
+
+CompareMatrix make_compare_matrix(
+    int rows, int K, unsigned seed
+) {
+    std::mt19937 rng(seed);
+
+    std::vector<uint32_t> p(size_t(rows)*K/8);
+    std::vector<uint8_t> s(size_t(rows)*K/16);
+    std::vector<__half> h(size_t(rows)*K);
+
+    const int mag[8] = {0,1,2,3,4,6,8,12};
+
+    for (int kb = 0; kb < K/16; ++kb) {
+        for (int r = 0; r < rows; ++r) {
+
+            uint8_t x = rng()%127;
+            s[size_t(kb)*rows+r] = x;
+
+            int e = (x>>3)&15;
+            int m = x&7;
+
+            float sc = std::ldexp(
+                float(e ? 8+m : m),
+                e ? e-10 : -9
+            );
+
+            for (int w = 0; w < 2; ++w) {
+                uint8_t q[8];
+
+                for (int j = 0; j < 8; ++j) {
+                    q[j] = rng()%16;
+
+                    float v = mag[q[j]&7]
+                            * sc * 0x1p-8f;
+
+                    if (q[j]&8) v = -v;
+
+                    h[size_t(r)*K+kb*16+w*8+j]
+                        = __float2half_rn(v);
+                }
+
+                p[size_t(kb*2+w)*rows+r]
+                    = pack_brev(q);
+            }
+        }
+    }
+
+    return {
+        upload_compare(p),
+        upload_compare(s),
+        upload_compare(h)
+    };
+}
+
+template<class F>
+double compare_time(F launch) {
+    cudaEvent_t a,b;
+
+    CHECK_CUDA(cudaEventCreate(&a));
+    CHECK_CUDA(cudaEventCreate(&b));
+
+    for (int i=0; i<5; ++i) launch();
+
+    CHECK_CUDA(cudaEventRecord(a));
+
+    for (int i=0; i<20; ++i) launch();
+
+    CHECK_CUDA(cudaEventRecord(b));
+    CHECK_CUDA(cudaEventSynchronize(b));
+
+    float ms;
+    CHECK_CUDA(cudaEventElapsedTime(&ms,a,b));
+
+    CHECK_CUDA(cudaEventDestroy(a));
+    CHECK_CUDA(cudaEventDestroy(b));
+
+    return ms/20.0;
+}
+
+
+__global__ void splitk_reduce(
+    const float* __restrict__ partial,
+    float* __restrict__ out,
+    size_t count,
+    int splits
+) {
+    size_t i =
+        size_t(blockIdx.x)*blockDim.x
+        + threadIdx.x;
+
+    if (i >= count) return;
+
+    float sum = 0.0f;
+
+    for (int z = 0; z < splits; ++z) {
+        sum += partial[size_t(z)*count+i];
+    }
+
+    out[i] = sum;
+}
+
+int main(int argc, char** argv) {
+    int M = argc>1 ? atoi(argv[1]) : 4096;
+    int N = argc>2 ? atoi(argv[2]) : 4096;
+    int K = argc>3 ? atoi(argv[3]) : 4096;
+
+    if (M<=0 || N<=0 || K<=0 ||
+        N%32 || K%16) {
+        fprintf(stderr,"Unsupported shape\n");
+        return 1;
+    }
+
+    CHECK_CUDA(cudaSetDevice(0));
+
+    auto A = make_compare_matrix(M,K,123);
+    auto B = make_compare_matrix(N,K,456);
+
+    float *C4, *C16;
+
+    
+    size_t count = size_t(M)*N;
+
+    int requested = argc > 4 ? atoi(argv[4]) : 1;
+
+    int splits = std::max(
+        1,
+        std::min(requested, (K+BK-1)/BK)
+    );
+
+    float* workspace = nullptr;
+
+    if (splits > 1) {
+        CHECK_CUDA(cudaMalloc(
+            &workspace,
+            size_t(splits)*count*sizeof(float)
+        ));
+    }
+
+    printf("Split-K: %d\n", splits);
+
+
+    CHECK_CUDA(cudaMalloc(&C4,count*sizeof(float)));
+    CHECK_CUDA(cudaMalloc(&C16,count*sizeof(float)));
+
+    cublasHandle_t handle;
+    CHECK_BLAS(cublasCreate(&handle));
+
+    const float global_scale = 0.03125f;
+    const float alpha = global_scale*0x1p14f;
+    const float beta = 0.0f;
+
+    dim3 blocks(
+        ((N+BN-1)/BN)*GROUP_M,
+        (((M+BM-1)/BM)+GROUP_M-1)/GROUP_M
+    );
+
+    
+    blocks.z = splits;
+
+    auto fp4 = [&]() {
+        float* target = splits > 1
+            ? workspace
+            : C4;
+
+        
+    if (M == 1) {
+        dim3 grid(
+            (N+GEMV_THREADS-1)/GEMV_THREADS,
+            1,
+            splits
+        );
+
+        gemv_dp4a<<<grid,GEMV_THREADS>>>(
+            A.packed,B.packed,
+            A.scales,B.scales,
+            target,N,K,global_scale
+        );
+    } else {
+gemm_w4a4<BREV_PRMT>
+            <<<blocks,GEMM_THREADS>>>(
+                A.packed,B.packed,
+                nullptr,nullptr,
+                A.scales,B.scales,
+                
+    target,M,N,K,global_scale
+    );
+    }
+
+
+    if (splits > 1) {
+        splitk_reduce
+            <<<(count+255)/256, 256>>>(
+                workspace, C4,
+                count, splits
+            );
+    }
+
+    };
+
+    // Row-major C = A * transpose(B).
+    // Expressed as column-major C^T = B * A^T.
+    auto blas = [&]() {
+        CHECK_BLAS(cublasGemmEx(
+            handle,
+            CUBLAS_OP_T,
+            CUBLAS_OP_N,
+            N,M,K,
+            &alpha,
+            B.fp16,CUDA_R_16F,K,
+            A.fp16,CUDA_R_16F,K,
+            &beta,
+            C16,CUDA_R_32F,N,
+            CUBLAS_COMPUTE_32F,
+            CUBLAS_GEMM_DEFAULT_TENSOR_OP
+        ));
+    };
+
+    fp4();
+    blas();
+    CHECK_CUDA(cudaDeviceSynchronize());
+
+    std::vector<float> x(count),y(count);
+
+    CHECK_CUDA(cudaMemcpy(
+        x.data(),C4,count*sizeof(float),
+        cudaMemcpyDeviceToHost
+    ));
+
+    CHECK_CUDA(cudaMemcpy(
+        y.data(),C16,count*sizeof(float),
+        cudaMemcpyDeviceToHost
+    ));
+
+    double err2=0, ref2=0, maxerr=0;
+    bool finite=true;
+
+    for (size_t i=0; i<count; ++i) {
+        double d=double(x[i])-double(y[i]);
+
+        finite &= std::isfinite(x[i])
+               && std::isfinite(y[i]);
+
+        err2 += d*d;
+        ref2 += double(y[i])*y[i];
+        maxerr=std::max(maxerr,std::abs(d));
+    }
+
+    double rel=std::sqrt(err2/std::max(ref2,1e-30));
+
+    printf("M=%d N=%d K=%d\n",M,N,K);
+    printf("Relative L2: %.9g\n",rel);
+    printf("Max error: %.9g\n",maxerr);
+
+    if (!finite || rel>2e-4) {
+        fprintf(stderr,"Correctness FAILED\n");
+        return 2;
+    }
+
+    std::vector<double> t4,t16;
+
+    for (int rep=0; rep<5; ++rep) {
+        if (rep&1) {
+            t16.push_back(compare_time(blas));
+            t4.push_back(compare_time(fp4));
+        } else {
+            t4.push_back(compare_time(fp4));
+            t16.push_back(compare_time(blas));
+        }
+    }
+
+    std::sort(t4.begin(),t4.end());
+    std::sort(t16.begin(),t16.end());
+
+    double flops=2.0*M*N*K;
+    double a=t4[2], b=t16[2];
+
+    printf("NVFP4 : %.6f ms | %.3f TFLOPS\n",
+           a,flops/a/1e9);
+    printf("cuBLAS: %.6f ms | %.3f TFLOPS\n",
+           b,flops/b/1e9);
+    printf("Speedup: %.4fx\n",b/a);
+
+    CHECK_BLAS(cublasDestroy(handle));
+
+    for (auto mat : {A,B}) {
+        CHECK_CUDA(cudaFree(mat.packed));
+        CHECK_CUDA(cudaFree(mat.scales));
+        CHECK_CUDA(cudaFree(mat.fp16));
+    }
+
+    
+    if (workspace) {
+        CHECK_CUDA(cudaFree(workspace));
+    }
+
+    CHECK_CUDA(cudaFree(C4));
+
+    CHECK_CUDA(cudaFree(C16));
+}
+

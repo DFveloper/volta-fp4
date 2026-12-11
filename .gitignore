@@ -1,0 +1,6 @@
+bench
+*.sass
+*.log
+*.ptx
+*.cubin
+resources.txt
