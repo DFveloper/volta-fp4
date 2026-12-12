@@ -1,0 +1,74 @@
+
+Fatbin elf code:
+================
+arch = sm_70
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = gemm_operand1.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_70
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = gemm_operand1.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _Z12fused_kernelILi4EEvPKjPK5uint4P6float2:
+  REG:42 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13unpack_kernelILi4EEvPKjPK5uint4PS2_:
+  REG:32 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13verify_kernelILi4EEvPKjPK5uint4PS2_i:
+  REG:14 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:380 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z12fused_kernelILi3EEvPKjPK5uint4P6float2:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13unpack_kernelILi3EEvPKjPK5uint4PS2_:
+  REG:27 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13verify_kernelILi3EEvPKjPK5uint4PS2_i:
+  REG:14 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:380 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z12fused_kernelILi2EEvPKjPK5uint4P6float2:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13unpack_kernelILi2EEvPKjPK5uint4PS2_:
+  REG:27 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13verify_kernelILi2EEvPKjPK5uint4PS2_i:
+  REG:14 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:380 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z12fused_kernelILi1EEvPKjPK5uint4P6float2:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13unpack_kernelILi1EEvPKjPK5uint4PS2_:
+  REG:27 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13verify_kernelILi1EEvPKjPK5uint4PS2_i:
+  REG:14 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:380 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z12fused_kernelILi0EEvPKjPK5uint4P6float2:
+  REG:38 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13unpack_kernelILi0EEvPKjPK5uint4PS2_:
+  REG:31 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13verify_kernelILi0EEvPKjPK5uint4PS2_i:
+  REG:16 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:380 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z9gemm_w4a4ILi4EEvPKjS1_PK5uint4S4_PKhS6_Pfiiif:
+  REG:94 STACK:0 SHARED:8192 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z9gemm_w4a4ILi2EEvPKjS1_PK5uint4S4_PKhS6_Pfiiif:
+  REG:70 STACK:0 SHARED:8192 LOCAL:0 CONSTANT[0]:424 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z18fold_verify_kernelPf:
+  REG:10 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:360 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z12smoke_kernelILb1EEvjPf:
+  REG:32 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:368 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z12smoke_kernelILb0EEvjPf:
+  REG:32 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:368 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_70
+code version = [8,4]
+host = linux
+compile_size = 64bit
+compressed
+identifier = gemm_operand1.cu
+ptxasOptions = -v --generate-line-info 
