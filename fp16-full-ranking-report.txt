@@ -1,0 +1,78 @@
+
+===== M=128 | 241 results =====
+ 1.    30.197 TFLOPS split=None m64_n64_k32_u4_opbase
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u4_opbase/result_128.log
+ 2.    30.186 TFLOPS split=None m64_n64_k32_u2_op0
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op0/result_128.log
+ 3.    30.164 TFLOPS split=None m64_n64_k32_u2_op2
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op2/result_128.log
+ 4.    30.164 TFLOPS split=None m64_n64_k32_u2_op3
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op3/result_128.log
+ 5.    29.981 TFLOPS split=None m64_n64_k32_u2_op1
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op1/result_128.log
+ 6.    29.239 TFLOPS split=None m64_n64_k32_u4_g2_lb5
+    /home/user/volta-fp4/raster_fast_results/m64_n64_k32_u4_g2_lb5/result_128.log
+ 7.    29.168 TFLOPS split=None v164_m64_n128_k64_p1_u4
+    /home/user/volta-fp4/swizzle_results/v164_m64_n128_k64_p1_u4/result_128.log
+ 8.    29.117 TFLOPS split=None m64_n64_k32_u4_g2_lb0
+    /home/user/volta-fp4/raster_fast_results/m64_n64_k32_u4_g2_lb0/result_128.log
+ 9.    29.006 TFLOPS split=None m64_n64_k32_wm2_wn2_p1_u4_g2_lb0
+    /home/user/volta-fp4/raster_results/m64_n64_k32_wm2_wn2_p1_u4_g2_lb0/result_128.log
+10.    28.986 TFLOPS split=None m64_n64_k32_wm2_wn2_p1_u4_g16_lb0
+    /home/user/volta-fp4/raster_results/m64_n64_k32_wm2_wn2_p1_u4_g16_lb0/result_128.log
+
+===== M=1024 | 277 results =====
+ 1.    40.667 TFLOPS split=None k32_p1_e0_c-1
+    /home/user/volta-fp4/early_results/k32_p1_e0_c-1/result_1024.log
+ 2.    40.130 TFLOPS split=None m64_n64_k32_u2_op2
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op2/result_1024.log
+ 3.    40.120 TFLOPS split=None m64_n64_k32_u2_op0
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op0/result_1024.log
+ 4.    40.118 TFLOPS split=None k32_p2_e0_c100
+    /home/user/volta-fp4/early_results/k32_p2_e0_c100/result_1024.log
+ 5.    40.094 TFLOPS split=None m64_n64_k32_u2_op3
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op3/result_1024.log
+ 6.    40.063 TFLOPS split=None m64_n64_k32_u4_opbase
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u4_opbase/result_1024.log
+ 7.    39.896 TFLOPS split=None k32_p2_e0_c-1
+    /home/user/volta-fp4/early_results/k32_p2_e0_c-1/result_1024.log
+ 8.    39.641 TFLOPS split=None m64_n64_k32_u4_g8_lb5
+    /home/user/volta-fp4/raster_fast_results/m64_n64_k32_u4_g8_lb5/result_1024.log
+ 9.    39.590 TFLOPS split=None m64_n64_k32_u2_op1
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u2_op1/result_1024.log
+10.    39.581 TFLOPS split=None m64_n64_k32_wm2_wn2_p1_u4_g8_lb0
+    /home/user/volta-fp4/raster_results/m64_n64_k32_wm2_wn2_p1_u4_g8_lb0/result_1024.log
+
+===== M=4096 | 277 results =====
+ 1.    42.038 TFLOPS split=None m64_n128_k64_u1_op3
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op3/result_4096.log
+ 2.    41.871 TFLOPS split=None m64_n128_k64_u1_op0
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op0/result_4096.log
+ 3.    41.650 TFLOPS split=None m64_n128_k64_u1_op2
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op2/result_4096.log
+ 4.    41.588 TFLOPS split=None m64_n128_k64_u1_op1
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op1/result_4096.log
+ 5.    41.407 TFLOPS split=None m64_n128_k64_u2_opbase
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u2_opbase/result_4096.log
+ 6.    40.836 TFLOPS split=None m64_n128_k64_u2_g8_lb0
+    /home/user/volta-fp4/raster_fast_results/m64_n128_k64_u2_g8_lb0/result_4096.log
+ 7.    40.769 TFLOPS split=None m64_n128_k64_wm2_wn2_p1_u2_g4_lb0
+    /home/user/volta-fp4/raster_results/m64_n128_k64_wm2_wn2_p1_u2_g4_lb0/result_4096.log
+ 8.    40.766 TFLOPS split=None m64_n128_k64_wm2_wn2_p1_u2_g16_lb0
+    /home/user/volta-fp4/raster_results/m64_n128_k64_wm2_wn2_p1_u2_g16_lb0/result_4096.log
+ 9.    40.731 TFLOPS split=None m64_n128_k64_wm2_wn2_p1_u2_g8_lb0
+    /home/user/volta-fp4/raster_results/m64_n128_k64_wm2_wn2_p1_u2_g8_lb0/result_4096.log
+10.    40.627 TFLOPS split=None m64_n128_k64_wm2_wn2_p1_u2_g32_lb0
+    /home/user/volta-fp4/raster_results/m64_n128_k64_wm2_wn2_p1_u2_g32_lb0/result_4096.log
+
+===== BEST FP16 PER M =====
+M=  128    30.197 TFLOPS split=None m64_n64_k32_u4_opbase
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u4_opbase/result_128.log
+M= 1024    40.667 TFLOPS split=None k32_p1_e0_c-1
+    /home/user/volta-fp4/early_results/k32_p1_e0_c-1/result_1024.log
+M= 4096    42.038 TFLOPS split=None m64_n128_k64_u1_op3
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op3/result_4096.log
+
+Parsed: 795
+Unparsed: 572
+Saved: /home/user/volta-fp4/fp16-full-ranking

@@ -1,0 +1,416 @@
+[3539340] bench@127.0.0.1
+  void cutlass::Kernel<cutlass::gemm::kernel::Gemm<cutlass::gemm::threadblock::MmaPipelined<cutlass::gemm::GemmShape<(int)128, (int)128, (int)32>, volta_fp4::NativeIterator<cutlass::MatrixShape<(int)128, (int)32>, cutlass::integer_subbyte<(int)4, (bool)0>, cutlass::layout::RowMajor, (int)1, cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<(int)32, (int)128>, (int)128, cutlass::PitchLinearShape<(int)4, (int)8>, (int)8>, (int)8>, cutlass::transform::threadblock::RegularTileIterator<cutlass::MatrixShape<(int)128, (int)32>, cutlass::half_t, cutlass::layout::RowMajorVoltaTensorOpMultiplicandCrosswise<(int)16, (int)32>, (int)0, cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<(int)32, (int)128>, (int)128, cutlass::PitchLinearShape<(int)4, (int)8>, (int)8>, (int)16>, volta_fp4::NativeIterator<cutlass::MatrixShape<(int)32, (int)128>, cutlass::integer_subbyte<(int)4, (bool)0>, cutlass::layout::ColumnMajor, (int)0, cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<(int)32, (int)128>, (int)128, cutlass::PitchLinearShape<(int)4, (int)8>, (int)8>, (int)8>, cutlass::transform::threadblock::RegularTileIterator<cutlass::MatrixShape<(int)32, (int)128>, cutlass::half_t, cutlass::layout::ColumnMajorVoltaTensorOpMultiplicandCrosswise<(int)16, (int)32>, (int)1, cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<(int)32, (int)128>, (int)128, cutlass::PitchLinearShape<(int)4, (int)8>, (int)8>, (int)16>, float, cutlass::layout::RowMajor, cutlass::gemm::threadblock::MmaPolicy<cutlass::gemm::warp::MmaVoltaTensorOp<cutlass::gemm::GemmShape<(int)64, (int)64, (int)32>, cutlass::half_t, cutlass::layout::RowMajorVoltaTensorOpMultiplicandCrosswise<(int)16, (int)32>, cutlass::half_t, cutlass::layout::ColumnMajorVoltaTensorOpMultiplicandCrosswise<(int)16, (int)32>, float, cutlass::layout::RowMajor, cutlass::gemm::warp::MmaTensorOpPolicy<cutlass::arch::Mma<cutlass::gemm::GemmShape<(int)16, (int)16, (int)4>, (int)32, cutlass::half_t, cutlass::layout::RowMajor, cutlass::half_t, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpMultiplyAdd>, cutlass::MatrixShape<(int)1, (int)1>>, bool>, cutlass::MatrixShape<(int)0, (int)0>, cutlass::MatrixShape<(int)0, (int)0>, (int)1>, volta_fp4::FoldFragment<(int)32>, volta_fp4::FoldFragment<(int)32>, bool>, cutlass::epilogue::threadblock::Epilogue<cutlass::gemm::GemmShape<(int)128, (int)128, (int)32>, cutlass::gemm::warp::MmaVoltaTensorOp<cutlass::gemm::GemmShape<(int)64, (int)64, (int)32>, cutlass::half_t, cutlass::layout::RowMajorVoltaTensorOpMultiplicandCrosswise<(int)16, (int)32>, cutlass::half_t, cutlass::layout::ColumnMajorVoltaTensorOpMultiplicandCrosswise<(int)16, (int)32>, float, cutlass::layout::RowMajor, cutlass::gemm::warp::MmaTensorOpPolicy<cutlass::arch::Mma<cutlass::gemm::GemmShape<(int)16, (int)16, (int)4>, (int)32, cutlass::half_t, cutlass::layout::RowMajor, cutlass::half_t, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpMultiplyAdd>, cutlass::MatrixShape<(int)1, (int)1>>, bool>, (int)1, cutlass::epilogue::threadblock::PredicatedTileIterator<cutlass::epilogue::threadblock::OutputTileOptimalThreadMap<cutlass::epilogue::threadblock::OutputTileShape<(int)128, (int)4, (int)4, (int)2, (int)1>, cutlass::epilogue::threadblock::OutputTileShape<(int)1, (int)2, (int)2, (int)1, (int)4>, (int)128, (int)4, (int)32>, float, (bool)0, cutlass::layout::NoPermute, (bool)0>, cutlass::epilogue::warp::FragmentIteratorVoltaTensorOp<cutlass::gemm::GemmShape<(int)64, (int)64, (int)32>, cutlass::gemm::GemmShape<(int)32, (int)32, (int)4>, float, cutlass::layout::RowMajor>, cutlass::epilogue::warp::TileIteratorVoltaTensorOp<cutlass::gemm::GemmShape<(int)64, (int)64, (int)32>, cutlass::gemm::GemmShape<(int)32, (int)32, (int)4>, float, cutlass::layout::RowMajor>, cutlass::epilogue::threadblock::SharedLoadIterator<cutlass::epilogue::threadblock::OutputTileOptimalThreadMap<cutlass::epilogue::threadblock::OutputTileShape<(int)128, (int)4, (int)4, (int)2, (int)1>, cutlass::epilogue::threadblock::OutputTileShape<(int)1, (int)2, (int)2, (int)1, (int)4>, (int)128, (int)4, (int)32>::CompactedThreadMap, float, (int)8>, cutlass::epilogue::thread::LinearCombination<float, (int)4, float, float, (cutlass::epilogue::thread::ScaleType::Kind)0, (cutlass::FloatRoundStyle)2, float>, cutlass::MatrixShape<(int)0, (int)2>, (int)1, (int)1>, cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<(int)1>, (bool)0>>(T1::Params) (32, 32, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 7.0
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/usecond       998.99
+    SM Frequency            cycle/usecond       995.21
+    Elapsed Cycles                  cycle    2,229,855
+    Memory Throughput                   %        63.98
+    DRAM Throughput                     %         6.46
+    Duration                      msecond         2.24
+    L1/TEX Cache Throughput             %        69.11
+    Waves Per SM                                  6.40
+    L2 Cache Throughput                 %        15.22
+    SM Active Cycles                cycle 2,055,261.60
+    Compute (SM) Throughput             %        80.33
+    ----------------------- ------------- ------------
+
+    GPU Throughput Chart
+    Table Name : GPU Throughput
+    ---------------- ----------- ------------
+    Metric Name      Metric Unit Metric Value
+    ---------------- ----------- ------------
+    Memory [%]                 %        63.98
+    Compute (SM) [%]           %        80.33
+    ---------------- ----------- ------------
+
+    GPU Throughput Breakdown
+    Table Name : Compute Throughput Breakdown
+    -------------------------------------- ----------- ------------
+    Metric Name                            Metric Unit Metric Value
+    -------------------------------------- ----------- ------------
+    SM: Pipe Shared Cycles Active                    %        80.33
+    SM: Pipe Tensor Cycles Active                    %        75.57
+    SM: Inst Executed                                %        55.16
+    SM: Issue Active                                 %        55.16
+    SM: Mio2rf Writeback Active                      %        21.43
+    SM: Inst Executed Pipe Lsu                       %        19.67
+    SM: Pipe Alu Cycles Active                       %        11.84
+    SM: Mio Pq Read Cycles Active                    %        10.11
+    SM: Mio Pq Write Cycles Active                   %        10.11
+    SM: Mio Inst Issued                              %         9.84
+    SM: Pipe Fma Cycles Active                       %         6.01
+    SM: Inst Executed Pipe Fp16                      %         4.76
+    SM: Inst Executed Pipe Xu                        %         4.76
+    SM: Inst Executed Pipe Cbu Pred On Any           %         0.31
+    SM: Inst Executed Pipe Adu                       %         0.02
+    IDC: Request Cycles Active                       %            0
+    SM: Inst Executed Pipe Ipa                       %            0
+    SM: Inst Executed Pipe Tex                       %            0
+    SM: Pipe Fp64 Cycles Active                      %            0
+    -------------------------------------- ----------- ------------
+
+    Table Name : Memory Throughput Breakdown
+    ---------------------------------- ----------- ------------
+    Metric Name                        Metric Unit Metric Value
+    ---------------------------------- ----------- ------------
+    L1: Data Pipe Lsu Wavefronts                 %        63.98
+    L1: Lsu Writeback Active                     %        42.85
+    L1: Lsuin Requests                           %        19.35
+    L1: Data Bank Reads                          %        15.81
+    L2: T Sectors                                %        15.22
+    L2: Xbar2lts Cycles Active                   %        15.19
+    L2: T Tag Requests                           %        14.12
+    L2: Lts2xbar Cycles Active                   %        13.72
+    L1: M L1tex2xbar Req Cycles Active           %        11.67
+    L1: M Xbar2l1tex Read Sectors                %        10.47
+    DRAM: Dram Sectors                           %         6.46
+    L1: Data Bank Writes                         %         6.36
+    DRAM: Cycles Active                          %         6.11
+    L2: D Sectors                                %         4.63
+    L2: D Sectors Fill Device                    %         1.75
+    L1: Texin Sm2tex Req Cycles Active           %         0.08
+    L1: Data Pipe Tex Wavefronts                 %            0
+    L1: F Wavefronts                             %         0.00
+    L1: Tex Writeback Active                     %            0
+    L2: D Atomic Input Cycles Active             %            0
+    L2: D Sectors Fill Sysmem                    %            0
+    ---------------------------------- ----------- ------------
+
+    INF   The kernel is utilizing greater than 80.0% of the available compute or memory performance of the device. To   
+          further improve performance, work will likely need to be shifted from the most utilized to another unit.      
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Compute Workload Analysis
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    Executed Ipc Active     inst/cycle         2.38
+    Executed Ipc Elapsed    inst/cycle         2.21
+    Issue Slots Busy                 %        59.59
+    Issued Ipc Active       inst/cycle         2.38
+    Max. Issued Slots Busy           %        65.18
+    SM Busy                          %        86.77
+    ---------------------- ----------- ------------
+
+    Pipe Utilization
+    Table Name : Pipe Utilization (% of active cycles)
+    Table Description : Pipeline utilization based on the number of cycles the pipeline was active. This takes the rates of different instructions executing on the pipeline into account. For an instruction requiring 4 cycles to complete execution, the counter is increased by 1 for 4 cycles.
+    ------------------------- ----------- ------------
+    Metric Name               Metric Unit Metric Value
+    ------------------------- ----------- ------------
+    Shared (FP64+FP16+Tensor)           %        86.77
+    Tensor (All)                        %        81.63
+    Tensor (FP)                         %        81.63
+    ALU                                 %        12.79
+    FMA                                 %         6.49
+    FP64                                %            0
+    ------------------------- ----------- ------------
+
+    Table Name : Pipe Utilization (% of peak instructions executed)
+    Table Description : Pipeline utilization based on the number of executed instructions. This does not account for any variation in instruction latencies for this pipeline. For an instruction requiring 4 cycles to complete execution, the counter is increased by 1 only.
+    ----------- ----------- ------------
+    Metric Name Metric Unit Metric Value
+    ----------- ----------- ------------
+    Tensor (FP)           %        81.63
+    LSU                   %        21.25
+    ALU                   %         6.40
+    FP16                  %         5.14
+    XU                    %         5.14
+    FMA                   %         3.24
+    CBU                   %         0.09
+    ADU                   %         0.02
+    FP64                  %            0
+    TEX                   %            0
+    ----------- ----------- ------------
+
+    OPT   Shared is the highest-utilized pipeline (86.8%) based on active cycles, taking into account the rates of its  
+          different instructions. It is the logical sum of several other pipelines which can't achieve full             
+          utilization on their own. It executes 64- and 16-bit floating point and tensor operations. It's dominated by  
+          its Tensor (FP) sub-pipeline. The pipeline is over-utilized and likely a performance bottleneck. Based on     
+          the number of executed instructions, the highest utilized pipeline (81.6%) is Tensor (FP). It executes        
+          16-bit floating point tensor operations. Comparing the two, the overall pipeline utilization appears to be    
+          caused by frequent, low-latency instructions. See the Kernel Profiling Guide                                  
+          (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-decoder) or hover over the          
+          pipeline name to understand the workloads handled by each pipeline. The Instruction Statistics section shows  
+          the mix of executed instructions in this kernel. Check the Warp State Statistics section for which reasons    
+          cause warps to stall.                                                                                         
+
+    Section: Scheduler Statistics
+    -------------------------------------- ----------- ------------
+    Metric Name                            Metric Unit Metric Value
+    -------------------------------------- ----------- ------------
+    One or More Eligible                             %        59.53
+    Issued Warp Per Scheduler                                  0.60
+    No Eligible                                      %        40.47
+    Theoretical Active Warps Per Scheduler        warp           16
+    Active Warps Per Scheduler                    warp         1.93
+    Eligible Warps Per Scheduler                  warp         0.93
+    -------------------------------------- ----------- ------------
+
+    Table Name : Warps Per Scheduler
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Issued Warp Per Scheduler                           0.60
+    Theoretical Warps Per Scheduler        warp            2
+    GPU Maximum Warps Per Scheduler        warp           16
+    Active Warps Per Scheduler             warp         1.93
+    Eligible Warps Per Scheduler           warp         0.93
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 19.67%                                                                                    
+          Every scheduler is capable of issuing one instruction per cycle, but for this kernel each scheduler only      
+          issues an instruction every 1.7 cycles. This might leave hardware resources underutilized and may lead to     
+          less optimal performance. Out of the maximum of 16 warps per scheduler, this kernel allocates an average of   
+          1.93 active warps per scheduler, but only an average of 0.93 warps were eligible per cycle. Eligible warps    
+          are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible   
+          warp results in no instruction being issued and the issue slot remains unused. To increase the number of      
+          eligible warps, avoid possible load imbalances due to highly different execution durations per warp.          
+          Reducing stalls indicated on the Warp State Statistics and Source Counters sections can help, too.            
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Warp Cycles Per Issued Instruction             cycle         3.24
+    Warp Cycles Per Executed Instruction           cycle         3.24
+    Issued Warp Per Scheduler                                    0.60
+    Avg. Active Threads Per Warp                                   32
+    Avg. Not Predicated Off Threads Per Warp                    31.82
+    ---------------------------------------- ----------- ------------
+
+    Table Name : Warp State (All Cycles)
+    ------------------------ ----------- ------------
+    Metric Name              Metric Unit Metric Value
+    ------------------------ ----------- ------------
+    Selected                        inst         1.00
+    Stall Math Pipe Throttle        inst         0.67
+    Stall Not Selected              inst         0.56
+    Stall Wait                      inst         0.42
+    Stall Barrier                   inst         0.22
+    Stall Dispatch Stall            inst         0.14
+    Stall Long Scoreboard           inst         0.11
+    Stall MIO Throttle              inst         0.04
+    Stall LG Throttle               inst         0.02
+    Stall No Instruction            inst         0.02
+    Stall Short Scoreboard          inst         0.02
+    Stall Branch Resolving          inst         0.00
+    Stall Drain                     inst         0.00
+    Stall IMC Miss                  inst         0.00
+    Stall Membar                    inst            0
+    Stall Misc                      inst         0.00
+    Stall Sleeping                  inst            0
+    Stall Tex Throttle              inst            0
+    ------------------------ ----------- ------------
+
+    Section: Instruction Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Instructions Executed                           inst  391,901,184
+    Avg. Executed Instructions Per Scheduler        inst 1,224,691.20
+    Executed Instructions                           inst  391,901,184
+    Avg. Issued Instructions Per Scheduler          inst 1,224,737.09
+    Issued Instructions                             inst  391,915,870
+    ---------------------------------------- ----------- ------------
+
+    Table Name : Executed Instruction Mix
+    ----------------------------------------------------- ----------- ------------------------------
+    Metric Name                                           Metric Unit                   Metric Value
+    ----------------------------------------------------- ----------- ------------------------------
+    Executed Warp-Level Instructions By Basic SASS Opcode                  391,901,184 (268,435,456;
+                                                                             20,246,528; 19,693,568;
+                                                                             17,055,744; 16,908,288;
+                                                                               8,716,288; 8,679,424;
+                                                                               8,458,240; 8,454,144;
+                                                                               4,227,072; 3,887,104;
+                                                                               3,407,872; 1,056,768;
+                                                                          561,152; 561,152; 548,864;
+                                                                          524,288; 135,168; 131,072;
+                                                                             90,112; 69,632; 28,672;
+                                                                               12,288; 8,192; 4,096)
+    ----------------------------------------------------- ----------- ------------------------------
+
+    OPT   Est. Speedup: 3.243%                                                                                          
+          This kernel executes 0 fused and 1085440 non-fused FP32 instructions. By converting pairs of non-fused        
+          instructions to their fused (https://docs.nvidia.com/cuda/floating-point/#cuda-and-floating-point),           
+          higher-throughput equivalent, the achieved FP32 performance could be increased by up to 50% (relative to its  
+          current performance). Check the Source page to identify where this kernel executes FP32 instructions.         
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1,024
+    Registers Per Thread             register/thread             225
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block        byte/block               0
+    Dynamic Shared Memory Per Block      Kbyte/block           32.77
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              80
+    Threads                                   thread         131,072
+    Uses Green Context                                             0
+    Waves Per SM                                                6.40
+    Theoretical Occupancy                          %           12.50
+    Achieved Occupancy                             %           12.05
+    -------------------------------- --------------- ---------------
+
+    Section: Source Counters
+    --------------------------------------------------------------------------------------------------------- ----------- --------------
+    Metric Name                                                                                               Metric Unit   Metric Value
+    --------------------------------------------------------------------------------------------------------- ----------- --------------
+    Avg. Threads Executed                                                                                          thread         50,304
+    Avg. Predicated-On Threads Executed                                                                            thread         50,031
+    L1 Conflicts Shared N-Way                                                                                        byte            976
+    L1 Wavefronts Shared Excessive                                                                                  Mbyte           2.10
+    L2 Theoretical Sectors Global Excessive                                                                         Mbyte           4.19
+    Branch Instructions Ratio                                                                                           %           0.00
+    Elapsed Cycles                                                                                                  cycle      2,229,855
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_barrier)                                     warp          2,707
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_branch_resolving)                            warp             55
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_dispatch_stall)                              warp          1,629
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_drain)                                       warp             54
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_imc_miss)                                    warp              3
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_lg_throttle)                                 warp            220
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_long_scoreboard)                             warp          1,502
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_math_pipe_throttle)                          warp          8,018
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_membar)                                      byte              0
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_mio_throttle)                                warp            544
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_misc)                                        warp              6
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_no_instructions)                             inst            467
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_not_selected)                                warp          6,925
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_selected)                                    warp         12,693
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_short_scoreboard)                            warp            202
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_sleeping)                                    warp              0
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_tex_throttle)                                warp              0
+    Warp Stall Sampling (All Samples) (smsp__pcsamp_warps_issue_stalled_wait)                                        warp          5,298
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_barrier_not_issued)                   warp            883
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_branch_resolving_not_issued)          warp             17
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_dispatch_stall_not_issued)            warp            241
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_drain_not_issued)                     warp             54
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_imc_miss_not_issued)                  warp              2
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_lg_throttle_not_issued)               warp            203
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued)           warp            955
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_math_pipe_throttle_not_issued)        warp          5,274
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_membar_not_issued)                    byte              0
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued)              warp            530
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_misc_not_issued)                      warp              3
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_no_instructions_not_issued)           inst            300
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_not_selected_not_issued)              warp              0
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_selected_not_issued)                  warp              0
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued)          warp            156
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_sleeping_not_issued)                  warp              0
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_tex_throttle_not_issued)              warp              0
+    Warp Stall Sampling (Not-issued Samples) (smsp__pcsamp_warps_issue_stalled_wait_not_issued)                      warp          5,028
+    Instructions Executed                                                                                            inst    391,901,184
+    L1 Active Cycles                                                                                                cycle    164,420,928
+    L1 Elapsed Cycles                                                                                               cycle    177,617,014
+    L2 Active Cycles                                                                                                cycle    104,956,028
+    L2 Elapsed Cycles                                                                                               cycle    135,357,312
+    Access Size                                                                                                                        0
+    Access Operation                                                                                                                   0
+    L1 Tag Requests Global                                                                                        sectors     25,690,112
+    L1 Wavefronts Shared                                                                                          sectors     87,228,416
+    L1 Wavefronts Shared Ideal                                                                                    sectors     85,131,264
+    L2 Theoretical Sectors Global                                                                                 sectors     27,262,976
+    L2 Theoretical Sectors Global Ideal                                                                           sectors     23,068,672
+    L2 Theoretical Sectors Local                                                                                  sectors              0
+    Address Space                                                                                                                      0
+    Divergent Branches                                                                                                                 0
+    Executed Instructions                                                                                            inst    391,901,184
+    Branch Instructions                                                                                              inst        561,152
+    # Samples                                                                                                                     40,323
+    stall_barrier                                                                                                    warp          2,707
+    stall_barrier (Not Issued)                                                                                       warp            883
+    stall_branch_resolving                                                                                           warp             55
+    stall_branch_resolving (Not Issued)                                                                              warp             17
+    stall_dispatch                                                                                                   warp          1,629
+    stall_dispatch (Not Issued)                                                                                      warp            241
+    stall_drain                                                                                                      warp             54
+    stall_drain (Not Issued)                                                                                         warp             54
+    stall_imc                                                                                                        warp              3
+    stall_imc (Not Issued)                                                                                           warp              2
+    stall_lg                                                                                                         warp            220
+    stall_lg (Not Issued)                                                                                            warp            203
+    stall_long_sb                                                                                                    warp          1,502
+    stall_long_sb (Not Issued)                                                                                       warp            955
+    stall_math                                                                                                       warp          8,018
+    stall_math (Not Issued)                                                                                          warp          5,274
+    stall_membar                                                                                                     byte              0
+    stall_membar (Not Issued)                                                                                        byte              0
+    stall_mio                                                                                                        warp            544
+    stall_mio (Not Issued)                                                                                           warp            530
+    stall_misc                                                                                                       warp              6
+    stall_misc (Not Issued)                                                                                          warp              3
+    stall_no_inst                                                                                                    inst            467
+    stall_no_inst (Not Issued)                                                                                       inst            300
+    stall_not_selected                                                                                               warp          6,925
+    stall_not_selected (Not Issued)                                                                                  warp              0
+    stall_selected                                                                                                   warp         12,693
+    stall_selected (Not Issued)                                                                                      warp              0
+    stall_short_sb                                                                                                   warp            202
+    stall_short_sb (Not Issued)                                                                                      warp            156
+    stall_sleep                                                                                                      warp              0
+    stall_sleeping (Not Issued)                                                                                      warp              0
+    stall_tex                                                                                                        warp              0
+    stall_tex (Not Issued)                                                                                           warp              0
+    stall_wait                                                                                                       warp          5,298
+    stall_wait (Not Issued)                                                                                          warp          5,028
+    Branch Efficiency                                                                                                   %            100
+    Avg. Divergent Branches                                                                                                            0
+    Thread Instructions Executed                                                                                     inst 12,540,837,888
+    Predicated-On Thread Instructions Executed                                                                       inst 12,470,976,512
+    --------------------------------------------------------------------------------------------------------- ----------- --------------
+
+    Hotspot Locations
+    Table Name : Warp Stall Sampling (All Samples)
+    --------------------------------------------------- ----------- ------------
+    Metric Name                                         Metric Unit Metric Value
+    --------------------------------------------------- ----------- ------------
+    smsp__pcsamp_warps_issue_stalled_barrier                   warp        2,707
+    smsp__pcsamp_warps_issue_stalled_branch_resolving          warp           55
+    smsp__pcsamp_warps_issue_stalled_dispatch_stall            warp        1,629
+    smsp__pcsamp_warps_issue_stalled_drain                     warp           54
+    smsp__pcsamp_warps_issue_stalled_imc_miss                  warp            3
+    smsp__pcsamp_warps_issue_stalled_lg_throttle               warp          220
+    smsp__pcsamp_warps_issue_stalled_long_scoreboard           warp        1,502
+    smsp__pcsamp_warps_issue_stalled_math_pipe_throttle        warp        8,018
+    smsp__pcsamp_warps_issue_stalled_membar                    byte            0
+    smsp__pcsamp_warps_issue_stalled_mio_throttle              warp          544
+    smsp__pcsamp_warps_issue_stalled_misc                      warp            6
+    smsp__pcsamp_warps_issue_stalled_no_instructions           inst          467
+    smsp__pcsamp_warps_issue_stalled_not_selected              warp        6,925
+    smsp__pcsamp_warps_issue_stalled_selected                  warp       12,693
+    smsp__pcsamp_warps_issue_stalled_short_scoreboard          warp          202
+    smsp__pcsamp_warps_issue_stalled_sleeping                  warp            0
+    smsp__pcsamp_warps_issue_stalled_tex_throttle              warp            0
+    smsp__pcsamp_warps_issue_stalled_wait                      warp        5,298
+    --------------------------------------------------- ----------- ------------
+
+    Table Name : Most Instructions Executed
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    Instructions Executed        inst  391,901,184
+    --------------------- ----------- ------------
+
+    OPT   Est. Speedup: 11.93%                                                                                          
+          This kernel has uncoalesced global accesses resulting in a total of 4194304 excessive sectors (15% of the     
+          total 27262976 sectors). Check the L2 Theoretical Sectors Global Excessive table for the primary source       
+          locations. The CUDA Programming Guide                                                                         
+          (https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#device-memory-accesses) has additional      
+          information on reducing uncoalesced device memory accesses.                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Speedup: 2.226%                                                                                          
+          This kernel has uncoalesced shared accesses resulting in a total of 2097152 excessive wavefronts (2% of the   
+          total 87228416 wavefronts). Check the L1 Wavefronts Shared Excessive table for the primary source locations.  
+          The CUDA Best Practices Guide                                                                                 
+           (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#shared-memory-in-matrix-multiplication-c
+          -ab) has an example on optimizing shared memory accesses.                                                     
+

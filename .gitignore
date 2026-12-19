@@ -4,3 +4,4 @@ bench
 *.ptx
 *.cubin
 resources.txt
+cutlass/build-sm70/

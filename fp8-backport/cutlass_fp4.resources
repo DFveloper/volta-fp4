@@ -1,0 +1,37 @@
+
+Fatbin elf code:
+================
+arch = sm_70
+code version = [1,7]
+host = linux
+compile_size = 64bit
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_70
+code version = [1,7]
+host = linux
+compile_size = 64bit
+
+Resource usage:
+ Common:
+  GLOBAL:2 CONSTANT[4]:16
+ Function _ZN7cutlass6KernelINS_4gemm6kernel4GemmINS1_11threadblock12MmaPipelinedINS1_9GemmShapeILi128ELi128ELi32EEEN9volta_fp414NativeIteratorINS_11MatrixShapeILi128ELi32EEENS_15integer_subbyteILi4ELb0EEENS_6layout8RowMajorELi1ENS_9transform29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi32ELi128EEELi128ENSI_ILi4ELi8EEELi8EEELi8EEENSG_11threadblock19RegularTileIteratorISB_NS_6half_tENSE_42RowMajorVoltaTensorOpMultiplicandCrosswiseILi16ELi32EEELi0ESL_Li16EEENS9_INSA_ILi32ELi128EEESD_NSE_11ColumnMajorELi0ESL_Li8EEENSO_IST_SP_NSE_45ColumnMajorVoltaTensorOpMultiplicandCrosswiseILi16ELi32EEELi1ESL_Li16EEEfSF_NS4_9MmaPolicyINS1_4warp16MmaVoltaTensorOpINS6_ILi64ELi64ELi32EEESP_SR_SP_SX_fSF_NS10_17MmaTensorOpPolicyINS_4arch3MmaINS6_ILi16ELi16ELi4EEELi32ESP_SF_SP_SU_fSF_NS14_13OpMultiplyAddEEENSA_ILi1ELi1EEEEEbEENSA_ILi0ELi0EEES1C_Li1EEENS8_12FoldFragmentILi32EEES1F_bEENS_8epilogue11threadblock8EpilogueIS7_S1B_Li1ENS1I_22PredicatedTileIteratorINS1I_26OutputTileOptimalThreadMapINS1I_15OutputTileShapeILi128ELi4ELi4ELi2ELi1EEENS1M_ILi1ELi2ELi2ELi1ELi4EEELi128ELi4ELi32EEEfLb0ENSE_9NoPermuteELb0EEENS1H_4warp29FragmentIteratorVoltaTensorOpIS12_NS6_ILi32ELi32ELi4EEEfSF_EENS1S_25TileIteratorVoltaTensorOpIS12_S1U_fSF_EENS1I_18SharedLoadIteratorINS1P_18CompactedThreadMapEfLi8EEENS1H_6thread17LinearCombinationIfLi4EffLNS21_9ScaleType4KindE0ELNS_15FloatRoundStyleE2EfEENSA_ILi0ELi2EEELi1ELi1EEENS4_30GemmIdentityThreadblockSwizzleILi1EEELb0EEEEEvNT_6ParamsE:
+  REG:238 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:720 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z10init_nvfp4PN7cutlass15integer_subbyteILi4ELb0EEEP6__halfmj:
+  REG:32 STACK:32 SHARED:0 LOCAL:0 CONSTANT[0]:380 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z4initP6__halfmj:
+  REG:12 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:372 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_70
+code version = [8,4]
+host = linux
+compile_size = 64bit
+compressed
+ptxasOptions = -v 

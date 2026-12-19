@@ -1,0 +1,194 @@
+
+===== 1x4096x4096 | CUBLAS =====
+ 1.     0.727 T     46.181 us split=  24 decode_direct_results/u1
+ 2.     0.727 T     46.131 us split=  48 decode_direct_results/u1
+ 3.     0.727 T     46.182 us split=  12 decode_direct_results/u4
+ 4.     0.727 T     46.182 us split=  64 decode_direct_results/u8
+ 5.     0.727 T     46.182 us split=   8 gemv_results/t256_u1
+
+===== 1x4096x4096 | NVFP4 =====
+ 1.     1.074 T     31.232 us split=  32 decode_direct_results/u2
+ 2.     1.052 T     31.898 us split=  12 decode_direct_results/u2
+ 3.     1.044 T     32.154 us split=  16 decode_direct_results/u2
+ 4.     1.030 T     32.563 us split=  24 decode_direct_results/u2
+ 5.     1.007 T     33.331 us split=  32 decode_direct_results/u4
+
+===== 2x4096x4096 | CUBLAS =====
+ 1.     1.234 T     54.374 us split=  12 decode_direct_results/u1
+ 2.     1.234 T     54.374 us split=   8 decode_direct_results/u2
+ 3.     1.234 T     54.374 us split=  12 decode_direct_results/u8
+ 4.     1.234 T     54.374 us split=  64 decode_direct_results/u8
+ 5.     1.233 T     54.426 us split=  16 decode_direct_results/u1
+
+===== 2x4096x4096 | NVFP4 =====
+ 1.     2.111 T     31.795 us split=  32 decode_direct_results/u2
+ 2.     2.084 T     32.205 us split=  16 decode_direct_results/u2
+ 3.     2.081 T     32.256 us split=  12 decode_direct_results/u2
+ 4.     2.054 T     32.666 us split=  24 decode_direct_results/u2
+ 5.     1.959 T     34.253 us split=  32 decode_direct_results/u4
+
+===== 4x4096x4096 | CUBLAS =====
+ 1.     2.452 T     54.733 us split=  12 decode_direct_results/u1
+ 2.     2.452 T     54.733 us split=  64 decode_direct_results/u1
+ 3.     2.452 T     54.733 us split=  16 decode_direct_results/u2
+ 4.     2.452 T     54.733 us split=  32 decode_direct_results/u4
+ 5.     2.450 T     54.784 us split=  48 decode_direct_results/u1
+
+===== 4x4096x4096 | NVFP4 =====
+ 1.     4.135 T     32.461 us split=  12 decode_direct_results/u2
+ 2.     4.102 T     32.717 us split=  16 decode_direct_results/u2
+ 3.     4.064 T     33.024 us split=  32 decode_direct_results/u2
+ 4.     3.996 T     33.587 us split=  24 decode_direct_results/u2
+ 5.     3.724 T     36.045 us split=  32 decode_direct_results/u4
+
+===== 8x4096x4096 | CUBLAS =====
+ 1.     4.859 T     55.245 us split=   8 splitk_results/m32_n64_k32_wm2_wn2_u2
+ 2.     4.859 T     55.245 us split=   8 splitk_results/m32_n64_k32_wm2_wn2_u4
+ 3.     4.859 T     55.245 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u2
+ 4.     4.859 T     55.245 us split=   8 splitk_results/m8_n32_k16_wm1_wn1_u2
+ 5.     4.855 T     55.296 us split=None smallm_results/m32_n128_k32_wm2_wn2_u4
+
+===== 8x4096x4096 | NVFP4 =====
+ 1.     8.901 T     30.157 us split=  16 splitk_results/m8_n32_k32_wm1_wn1_u4
+ 2.     8.782 T     30.566 us split=  16 splitk_results/m8_n32_k32_wm1_wn1_u2
+ 3.     8.539 T     31.435 us split=   8 splitk_results/m8_n32_k32_wm1_wn1_u4
+ 4.     8.443 T     31.795 us split=   8 splitk_results/m8_n32_k32_wm1_wn1_u2
+ 5.     8.078 T     33.229 us split=  16 splitk_results/m16_n64_k32_wm2_wn2_u4
+
+===== 16x4096x4096 | CUBLAS =====
+ 1.     9.498 T     56.525 us split=None smallm_results/m32_n32_k32_wm2_wn1_u2
+ 2.     9.498 T     56.525 us split=None smallm_results/m32_n64_k32_wm2_wn2_u4
+ 3.     9.498 T     56.525 us split=None smallm_results/m64_n64_k32_wm2_wn2_u4
+ 4.     9.498 T     56.525 us split=  16 splitk_results/m16_n32_k32_wm1_wn1_u2
+ 5.     9.498 T     56.525 us split=   8 splitk_results/m16_n32_k32_wm1_wn1_u2
+
+===== 16x4096x4096 | NVFP4 =====
+ 1.    14.018 T     38.298 us split=   8 splitk_results/m16_n64_k32_wm2_wn2_u4
+ 2.    13.962 T     38.451 us split=   8 splitk_results/m16_n64_k32_wm2_wn2_u2
+ 3.    13.888 T     38.656 us split=   8 splitk_results/m16_n32_k32_wm1_wn1_u4
+ 4.    13.797 T     38.912 us split=   8 splitk_results/m16_n32_k32_wm1_wn1_u2
+ 5.    13.565 T     39.578 us split=  16 splitk_results/m16_n64_k32_wm2_wn2_u2
+
+===== 32x4096x4096 | CUBLAS =====
+ 1.    13.627 T     78.797 us split=  16 splitk_results/m16_n32_k32_wm1_wn1_u2
+ 2.    13.627 T     78.797 us split=   4 splitk_results/m16_n32_k32_wm1_wn1_u2
+ 3.    13.627 T     78.797 us split=   2 splitk_results/m32_n64_k32_wm2_wn2_u4
+ 4.    13.627 T     78.797 us split=   2 splitk_results/m64_n64_k32_wm2_wn2_u2
+ 5.    13.627 T     78.797 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u2
+
+===== 32x4096x4096 | NVFP4 =====
+ 1.    21.642 T     49.613 us split=   8 splitk_results/m32_n64_k32_wm2_wn2_u4
+ 2.    21.531 T     49.869 us split=   8 splitk_results/m32_n64_k32_wm2_wn2_u2
+ 3.    20.867 T     51.456 us split=   8 splitk_results/m32_n32_k32_wm2_wn1_u4
+ 4.    20.743 T     51.763 us split=   4 splitk_results/m32_n32_k32_wm2_wn1_u4
+ 5.    20.460 T     52.480 us split=   8 splitk_results/m32_n32_k32_wm2_wn1_u2
+
+===== 64x4096x4096 | CUBLAS =====
+ 1.    14.538 T    147.712 us split=   4 splitk_results/m8_n32_k32_wm1_wn1_u2
+ 2.    14.533 T    147.763 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 3.    14.528 T    147.814 us split=None smallm_results/m32_n32_k32_wm2_wn1_u2
+ 4.    14.528 T    147.814 us split=None smallm_results/m8_n32_k16_wm1_wn1_u4
+ 5.    14.528 T    147.814 us split=   4 splitk_results/m16_n32_k32_wm1_wn1_u2
+
+===== 64x4096x4096 | NVFP4 =====
+ 1.    28.475 T     75.418 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 2.    27.183 T     79.002 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u2
+ 3.    26.869 T     79.923 us split=   8 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 4.    26.462 T     81.152 us split=   2 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 5.    25.987 T     82.637 us split=   8 splitk_results/m64_n64_k32_wm2_wn2_u2
+
+===== 128x4096x4096 | CUBLAS =====
+ 1.    30.229 T    142.080 us split=   2 splitk_results/m32_n32_k32_wm2_wn1_u2
+ 2.    30.229 T    142.080 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 3.    30.197 T    142.234 us split=   1 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 4.    30.186 T    142.285 us split=None smallm_results/m32_n64_k32_wm2_wn2_u4
+ 5.    30.186 T    142.285 us split=   1 splitk_results/m32_n32_k32_wm2_wn1_u2
+
+===== 128x4096x4096 | FP16 =====
+ 1.    30.197 T    142.200 us split=None operand_results/m64_n64_k32_u4_opbase
+ 2.    30.186 T    142.300 us split=None operand_results/m64_n64_k32_u2_op0
+ 3.    30.164 T    142.400 us split=None operand_results/m64_n64_k32_u2_op2
+ 4.    30.164 T    142.400 us split=None operand_results/m64_n64_k32_u2_op3
+ 5.    29.981 T    143.300 us split=None operand_results/m64_n64_k32_u2_op1
+
+===== 128x4096x4096 | NVFP4 =====
+ 1.    33.013 T    130.099 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 2.    31.383 T    136.858 us split=   4 splitk_results/m64_n64_k32_wm2_wn2_u2
+ 3.    31.254 T    137.421 us split=   2 splitk_results/m64_n64_k32_wm2_wn2_u4
+ 4.    30.504 T    140.800 us split=None operand_results/m64_n64_k32_u2_op0
+ 5.    30.504 T    140.800 us split=None operand_results/m64_n64_k32_u4_opbase
+
+===== 1024x4096x4096 | FP16 =====
+ 1.    40.667 T    844.900 us split=None early_results/k32_p1_e0_c-1
+ 2.    40.130 T    856.200 us split=None operand_results/m64_n64_k32_u2_op2
+ 3.    40.120 T    856.400 us split=None operand_results/m64_n64_k32_u2_op0
+ 4.    40.118 T    856.500 us split=None early_results/k32_p2_e0_c100
+ 5.    40.094 T    857.000 us split=None operand_results/m64_n64_k32_u2_op3
+
+===== 1024x4096x4096 | NVFP4 =====
+ 1.    44.940 T    764.600 us split=None early_results/k32_p1_e0_c-1
+ 2.    44.904 T    765.200 us split=None operand_results/m64_n64_k32_u2_op2
+ 3.    44.901 T    765.200 us split=None operand_results/m64_n64_k32_u2_op0
+ 4.    44.886 T    765.500 us split=None operand_results/m64_n64_k32_u2_op3
+ 5.    44.850 T    766.100 us split=None operand_results/m64_n64_k32_u4_opbase
+
+===== 4096x4096x4096 | FP16 =====
+ 1.    42.038 T   3269.400 us split=None operand_results/m64_n128_k64_u1_op3
+ 2.    41.871 T   3282.400 us split=None operand_results/m64_n128_k64_u1_op0
+ 3.    41.650 T   3299.900 us split=None operand_results/m64_n128_k64_u1_op2
+ 4.    41.588 T   3304.800 us split=None operand_results/m64_n128_k64_u1_op1
+ 5.    41.407 T   3319.200 us split=None operand_results/m64_n128_k64_u2_opbase
+
+===== 4096x4096x4096 | NVFP4 =====
+ 1.    47.620 T   2886.100 us split=None operand_results/m64_n128_k64_u1_op1
+ 2.    47.316 T   2904.700 us split=None operand_results/m64_n128_k64_u1_op0
+ 3.    47.025 T   2922.600 us split=None operand_results/m64_n128_k64_u1_op3
+ 4.    46.780 T   2938.000 us split=None operand_results/m64_n128_k64_u1_op2
+ 5.    46.742 T   2940.400 us split=None operand_results/m64_n64_k32_u2_op1
+
+===== BEST PER SHAPE AND METHOD =====
+M=    1 N= 4096 K= 4096 CUBLAS      0.727 T     46.181 us split=  24
+    /home/user/volta-fp4/decode_direct_results/u1/result_m1_s24.log
+M=    1 N= 4096 K= 4096 NVFP4       1.074 T     31.232 us split=  32
+    /home/user/volta-fp4/decode_direct_results/u2/result_m1_s32.log
+M=    2 N= 4096 K= 4096 CUBLAS      1.234 T     54.374 us split=  12
+    /home/user/volta-fp4/decode_direct_results/u1/result_m2_s12.log
+M=    2 N= 4096 K= 4096 NVFP4       2.111 T     31.795 us split=  32
+    /home/user/volta-fp4/decode_direct_results/u2/result_m2_s32.log
+M=    4 N= 4096 K= 4096 CUBLAS      2.452 T     54.733 us split=  12
+    /home/user/volta-fp4/decode_direct_results/u1/result_m4_s12.log
+M=    4 N= 4096 K= 4096 NVFP4       4.135 T     32.461 us split=  12
+    /home/user/volta-fp4/decode_direct_results/u2/result_m4_s12.log
+M=    8 N= 4096 K= 4096 CUBLAS      4.859 T     55.245 us split=   8
+    /home/user/volta-fp4/splitk_results/m32_n64_k32_wm2_wn2_u2/result_8_s8.log
+M=    8 N= 4096 K= 4096 NVFP4       8.901 T     30.157 us split=  16
+    /home/user/volta-fp4/splitk_results/m8_n32_k32_wm1_wn1_u4/result_8_s16.log
+M=   16 N= 4096 K= 4096 CUBLAS      9.498 T     56.525 us split=None
+    /home/user/volta-fp4/smallm_results/m32_n32_k32_wm2_wn1_u2/result_16.log
+M=   16 N= 4096 K= 4096 NVFP4      14.018 T     38.298 us split=   8
+    /home/user/volta-fp4/splitk_results/m16_n64_k32_wm2_wn2_u4/result_16_s8.log
+M=   32 N= 4096 K= 4096 CUBLAS     13.627 T     78.797 us split=  16
+    /home/user/volta-fp4/splitk_results/m16_n32_k32_wm1_wn1_u2/result_32_s16.log
+M=   32 N= 4096 K= 4096 NVFP4      21.642 T     49.613 us split=   8
+    /home/user/volta-fp4/splitk_results/m32_n64_k32_wm2_wn2_u4/result_32_s8.log
+M=   64 N= 4096 K= 4096 CUBLAS     14.538 T    147.712 us split=   4
+    /home/user/volta-fp4/splitk_results/m8_n32_k32_wm1_wn1_u2/result_64_s4.log
+M=   64 N= 4096 K= 4096 NVFP4      28.475 T     75.418 us split=   4
+    /home/user/volta-fp4/splitk_results/m64_n64_k32_wm2_wn2_u4/result_64_s4.log
+M=  128 N= 4096 K= 4096 CUBLAS     30.229 T    142.080 us split=   2
+    /home/user/volta-fp4/splitk_results/m32_n32_k32_wm2_wn1_u2/result_128_s2.log
+M=  128 N= 4096 K= 4096 FP16       30.197 T    142.200 us split=None
+    /home/user/volta-fp4/operand_results/m64_n64_k32_u4_opbase/result_128.log
+M=  128 N= 4096 K= 4096 NVFP4      33.013 T    130.099 us split=   4
+    /home/user/volta-fp4/splitk_results/m64_n64_k32_wm2_wn2_u4/result_128_s4.log
+M= 1024 N= 4096 K= 4096 FP16       40.667 T    844.900 us split=None
+    /home/user/volta-fp4/early_results/k32_p1_e0_c-1/result_1024.log
+M= 1024 N= 4096 K= 4096 NVFP4      44.940 T    764.600 us split=None
+    /home/user/volta-fp4/early_results/k32_p1_e0_c-1/result_1024.log
+M= 4096 N= 4096 K= 4096 FP16       42.038 T   3269.400 us split=None
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op3/result_4096.log
+M= 4096 N= 4096 K= 4096 NVFP4      47.620 T   2886.100 us split=None
+    /home/user/volta-fp4/operand_results/m64_n128_k64_u1_op1/result_4096.log
+
+Measurements: 2990
+Saved: /home/user/volta-fp4/gemm-unified-ranking

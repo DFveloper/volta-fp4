@@ -1,0 +1,4 @@
+M,FP16_TFLOPS,FP4_TFLOPS,split,setting,directory,log
+128,30.197,30.504,,m64_n64_k32_u4_opbase,/home/user/volta-fp4/operand_results/m64_n64_k32_u4_opbase,/home/user/volta-fp4/operand_results/m64_n64_k32_u4_opbase/result_128.log
+1024,40.667,44.94,,k32_p1_e0_c-1,/home/user/volta-fp4/early_results/k32_p1_e0_c-1,/home/user/volta-fp4/early_results/k32_p1_e0_c-1/result_1024.log
+4096,42.038,47.025,,m64_n128_k64_u1_op3,/home/user/volta-fp4/operand_results/m64_n128_k64_u1_op3,/home/user/volta-fp4/operand_results/m64_n128_k64_u1_op3/result_4096.log
